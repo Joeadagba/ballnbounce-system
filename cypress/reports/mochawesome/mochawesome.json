@@ -1,0 +1,107 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-01T22:58:42.820Z",
+    "end": "2026-04-01T23:03:21.184Z",
+    "duration": 278364,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1933bf06-d6d0-4a88-9908-b82cc3ab5a42",
+      "title": "",
+      "fullFile": "cypress\\e2e\\debug-birthday.cy.js",
+      "file": "cypress\\e2e\\debug-birthday.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "646c0e14-c83d-4b2f-9325-33e2d20c0858",
+          "title": "Debug Birthday Party",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should show what happens on Birthday Party page",
+              "fullTitle": "Debug Birthday Party should show what happens on Birthday Party page",
+              "timedOut": null,
+              "duration": 278287,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.contains('Book Birthday Party').click();\n// Wait for page to load\ncy.wait(3000);\n// Take screenshot\ncy.screenshot('birthday-page');\n// Log all text on page\ncy.get('body').then($body => {\n  cy.log('Page text:', $body.text().substring(0, 1000));\n});\n// Check what elements exist\ncy.get('button, a, div[role=\"button\"]').then($els => {\n  cy.log(`Found ${$els.length} clickable elements`);\n  $els.each((i, el) => {\n    if (el.innerText && el.innerText.trim()) {\n      cy.log(`Element ${i}: \"${el.innerText.trim()}\"`);\n    }\n  });\n});\ncy.pause();",
+              "err": {},
+              "uuid": "0167ceb7-7baf-45ca-a5fc-f979055bb5ac",
+              "parentUUID": "646c0e14-c83d-4b2f-9325-33e2d20c0858",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "0167ceb7-7baf-45ca-a5fc-f979055bb5ac"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 278287,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "id": "default",
+        "reportDir": "cypress/reports/mochawesome",
+        "overwrite": true,
+        "html": true,
+        "json": true,
+        "charts": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
